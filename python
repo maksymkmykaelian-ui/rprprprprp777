@@ -1,0 +1,60 @@
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class Queue:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self._size = 0
+
+    def enqueue(self, data):
+        new_node = Node(data)
+        if self.tail is None:
+            self.head = self.tail = new_node
+        else:
+            self.tail.next = new_node
+            self.tail = new_node
+        self._size += 1
+
+    def dequeue(self):
+        if self.head is None:
+            print("Черга порожня! Немає чого видаляти.")
+            return None
+        removed_data = self.head.data
+        self.head = self.head.next
+        if self.head is None:
+            self.tail = None
+        self._size -= 1
+        return removed_data
+
+    def size(self):
+        return self._size
+
+    def display(self):
+        if self.head is None:
+            print("Черга порожня.")
+            return
+        elements = []
+        current = self.head
+        while current is not None:
+            elements.append(str(current.data))
+            current = current.next
+        print("Черга (Head -> Tail):", " -> ".join(elements))
+
+
+if __name__ == "__main__":
+    q = Queue()
+    
+    q.enqueue(12)
+    q.enqueue(25)
+    q.enqueue(8)
+    
+    q.display()
+    print("Кількість елементів:", q.size())
+    
+    print("Видалено елемент:", q.dequeue())
+    q.display()
+    print("Кількість елементів після видалення:", q.size())

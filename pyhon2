@@ -1,0 +1,50 @@
+class ArrayQueue:
+    def __init__(self, capacity=10):
+        self.capacity = capacity
+        self.queue = [None] * capacity
+        self.head = 0
+        self.tail = 0
+        self._size = 0
+
+    def enqueue(self, item):
+        if self._size == self.capacity:
+            print("Черга переповнена!")
+            return
+        self.queue[self.tail] = item
+        self.tail = (self.tail + 1) % self.capacity
+        self._size += 1
+
+    def dequeue(self):
+        if self._size == 0:
+            print("Черга порожня!")
+            return None
+        item = self.queue[self.head]
+        self.queue[self.head] = None
+        self.head = (self.head + 1) % self.capacity
+        self._size -= 1
+        return item
+
+    def size(self):
+        return self._size
+
+    def display(self):
+        if self._size == 0:
+            print("Черга порожня.")
+            return
+        elements = []
+        for i in range(self._size):
+            index = (self.head + i) % self.capacity
+            elements.append(str(self.queue[index]))
+        print("Черга (Head -> Tail):", " ".join(elements))
+
+
+if __name__ == "__main__":
+    aq = ArrayQueue(capacity=13)
+    for num in [6, 4, 6, 2, 7]:
+        aq.enqueue(num)
+
+    aq.display()
+    print("Кількість елементів:", aq.size())
+    print("Видалено:", aq.dequeue())
+    aq.display()
+    print("Кількість елементів:", aq.size())
